@@ -59,7 +59,7 @@ public class GraveBlock extends Block implements EntityBlock, SimpleWaterloggedB
     }
     
     @Override
-    protected boolean canHarvestBlock(BlockState state, BlockGetter blockGetter, BlockPos pos, Player player) {
+    public boolean canHarvestBlock(BlockState state, BlockGetter blockGetter, BlockPos pos, Player player) {
         return player.isCreative();
     }
     
