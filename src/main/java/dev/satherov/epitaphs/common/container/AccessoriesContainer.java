@@ -2,6 +2,7 @@ package dev.satherov.epitaphs.common.container;
 
 import dev.satherov.epitaphs.Epitaphs;
 import dev.satherov.epitaphs.common.data.SoulboundHandler;
+import dev.satherov.epitaphs.util.NbtCompat;
 
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
