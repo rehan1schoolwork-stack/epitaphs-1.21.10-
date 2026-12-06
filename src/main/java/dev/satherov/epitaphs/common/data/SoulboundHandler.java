@@ -51,7 +51,7 @@ public class SoulboundHandler {
         
         final SoulboundData data = new SoulboundData(container, experience);
         player.setData(EPRegistry.SOULBOUND_DATA, data);
-        Epitaphs.log.debug("Stored Soulbound data for {}", player.getGameProfile().getName());
+        Epitaphs.log.debug("Stored Soulbound data for {}", player.getGameProfile().name());
     }
     
     ///
@@ -88,7 +88,7 @@ public class SoulboundHandler {
             player.totalExperience -= part;
         }
         
-        Epitaphs.log.debug("Saved {} experience points out of {} total experience points for soulbound data of {}", result, experience, player.getGameProfile().getName());
+        Epitaphs.log.debug("Saved {} experience points out of {} total experience points for soulbound data of {}", result, experience, player.getGameProfile().name());
         return result;
     }
     
@@ -107,12 +107,12 @@ public class SoulboundHandler {
         final PlayerContainer container = data.container();
         
         player.giveExperiencePoints(experience);
-        Epitaphs.log.debug("Restored {} experience points for {}", experience, profile.getName());
+        Epitaphs.log.debug("Restored {} experience points for {}", experience, profile.name());
         
         container.write(player);
         
         player.removeData(EPRegistry.SOULBOUND_DATA);
-        Epitaphs.log.debug("Restored soulbound data for {}", profile.getName());
+        Epitaphs.log.debug("Restored soulbound data for {}", profile.name());
     }
     
     ///
