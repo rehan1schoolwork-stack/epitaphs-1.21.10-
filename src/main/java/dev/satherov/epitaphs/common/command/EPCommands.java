@@ -51,8 +51,8 @@ public class EPCommands {
     public static MutableComponent formatPlayer(GameProfile profile) {
         return ComponentUtils.wrapInSquareBrackets(Component.literal(profile.name())).withStyle(style -> {
             style = style.withColor(ChatFormatting.GOLD);
-            style = style.withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.literal(profile.id().toString()).withStyle(ChatFormatting.DARK_GRAY)));
-            style = style.withClickEvent(new ClickEvent(ClickEvent.Action.COPY_TO_CLIPBOARD, profile.id().toString()));
+            style = style.withHoverEvent(new HoverEvent.ShowText(Component.literal(profile.id().toString()).withStyle(ChatFormatting.DARK_GRAY)));
+            style = style.withClickEvent(new ClickEvent.CopyToClipboard(profile.id().toString()));
             return style;
         });
     }
