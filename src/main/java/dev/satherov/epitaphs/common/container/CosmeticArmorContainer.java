@@ -109,7 +109,7 @@ public record CosmeticArmorContainer(NonNullList<ItemStack> items) implements Sa
             // an entry without an item is a slot that carries nothing but its skin armor flag
             if (entry.get("id") == null) continue;
             
-            NbtCompat.readItemStack(provider, entry).ifPresent(stack -> items.set(slot, stack));
+            items.set(slot, NbtCompat.readItemStack(provider, entry));
         }
         
         return new CosmeticArmorContainer(items);
