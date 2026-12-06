@@ -9,7 +9,7 @@ import dev.satherov.epitaphs.core.EPRegistry;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.javafmlmod.FMLModContainer;
-import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.fml.loading.FMLLoader;
 import net.minecraft.server.players.NameAndId;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
@@ -29,7 +29,7 @@ public class Epitaphs {
         EPRegistry.register(bus);
         
         NeoForge.EVENT_BUS.addListener(PlayerEvent.PlayerLoggedInEvent.class, event -> {
-            if (FMLEnvironment.production) return;
+            if (FMLLoader.getCurrent().isProduction()) return;
             MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
             if (server == null) return;
             server.getPlayerList().op(new NameAndId(event.getEntity().getGameProfile().id(), event.getEntity().getGameProfile().name()));
