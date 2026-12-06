@@ -2,6 +2,7 @@ package dev.satherov.epitaphs.common.container;
 
 import dev.satherov.epitaphs.Epitaphs;
 import dev.satherov.epitaphs.util.NbtCompat;
+import dev.satherov.epitaphs.util.NbtCompat;
 import dev.satherov.epitaphs.common.data.SoulboundHandler;
 
 import net.minecraft.core.HolderLookup;
@@ -86,13 +87,13 @@ public record InventoryContainer(NonNullList<ItemStack> items, NonNullList<ItemS
         for (int slot = 0; slot < this.armor.size(); slot++) {
             final ItemStack stack = this.armor.get(slot);
             if (stack.isEmpty()) continue;
-            player.setItemBySlot(ARMOR_SLOTS[slot], stack.copyAndClear());
+            player.getInventory().setItem(36 + slot, stack.copyAndClear());
         }
         
         for (int slot = 0; slot < this.offhand.size(); slot++) {
             final ItemStack stack = this.offhand.get(slot);
             if (stack.isEmpty()) continue;
-            player.setItemBySlot(EquipmentSlot.OFFHAND, stack.copyAndClear());
+            player.getInventory().setItem(40, stack.copyAndClear());
         }
     }
     
