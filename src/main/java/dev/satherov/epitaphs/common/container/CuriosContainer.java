@@ -53,7 +53,7 @@ public record CuriosContainer(Map<String, StackHandler> entries) implements Save
                 
                 entries.put(key, new StackHandler(items, cosmetics));
             });
-        }, () -> Epitaphs.log.warn("No curios capability found on player {} - {}", player.getGameProfile().getName(), player.getStringUUID()));
+        }, () -> Epitaphs.log.warn("No curios capability found on player {} - {}", player.getGameProfile().name(), player.getStringUUID()));
         return new CuriosContainer(entries);
     }
     
@@ -99,7 +99,7 @@ public record CuriosContainer(Map<String, StackHandler> entries) implements Save
                     }
                 }
             });
-        }, () -> Epitaphs.log.warn("No curios capability found on player {} - {}", player.getGameProfile().getName(), player.getStringUUID()));
+        }, () -> Epitaphs.log.warn("No curios capability found on player {} - {}", player.getGameProfile().name(), player.getStringUUID()));
     }
     
     public static CuriosContainer createSoulbound(ServerPlayer player) {
@@ -122,7 +122,7 @@ public record CuriosContainer(Map<String, StackHandler> entries) implements Save
                 
                 entries.put(key, new StackHandler(items, cosmetics));
             });
-        }, () -> Epitaphs.log.warn("No curios capability found on player {} - {}", player.getGameProfile().getName(), player.getStringUUID()));
+        }, () -> Epitaphs.log.warn("No curios capability found on player {} - {}", player.getGameProfile().name(), player.getStringUUID()));
         return new CuriosContainer(entries);
     }
     
