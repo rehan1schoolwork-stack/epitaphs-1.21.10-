@@ -169,7 +169,7 @@ public class GraveEvents {
             final int x = graphics.guiWidth() / 2;
             final int y = graphics.guiHeight() / 2;
             
-            graphics.renderComponentTooltip(mc.font, elements, x, y);
+            graphics.setTooltipForNextFrame(mc.font, elements, Optional.empty(), x, y);
         }
     }
     
