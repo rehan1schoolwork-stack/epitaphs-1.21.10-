@@ -23,9 +23,6 @@ import dev.satherov.epitaphs.core.EPRegistry;
 import dev.satherov.epitaphs.util.StringUtils;
 
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.EventPriority;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RenderGuiEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
@@ -65,7 +62,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 
-import com.mojang.authlib.GameProfile;
 import com.mojang.brigadier.CommandDispatcher;
 
 import org.jetbrains.annotations.Nullable;
@@ -173,20 +169,17 @@ public class GraveEvents {
         }
     }
     
-    @EventBusSubscriber(modid = Epitaphs.MOD_ID)
     public static class Common {
         
-        @SubscribeEvent
         public static void onRegisterCommands(final RegisterCommandsEvent event) {
             CommandDispatcher<CommandSourceStack> dispatcher = event.getDispatcher();
             EPCommands.register(dispatcher);
         }
         
-        @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
         public static void onLivingDeath(final LivingDeathEvent event) {
             if (!(event.getEntity() instanceof ServerPlayer player)) return;
             
-            final GameProfile profile = player.getGameProfile();
+            final var profile = player.getGameProfile();
             
             Epitaphs.log.debug("Player {} was killed by {}", profile.name(), event.getSource());
             if (event.getSource().getEntity() instanceof ServerPlayer killer) {
@@ -238,7 +231,7 @@ public class GraveEvents {
             final BlockState state = level.getBlockState(below);
             
             if (state.isAir() || state.is(BlockTags.REPLACEABLE)) {
-                level.setBlockAndUpdate(pos, Blocks.DIRT.defaultBlockState());
+                level.setBlockAndUpdate(below, Blocks.DIRT.defaultBlockState());
             }
             
             level.setBlockAndUpdate(pos, EPRegistry.GRAVE.get().defaultBlockState());
@@ -278,14 +271,12 @@ public class GraveEvents {
             Epitaphs.log.debug("Cleared inventory for {}", profile.name());
         }
         
-        @SubscribeEvent(priority = EventPriority.LOWEST)
-        private static void onPlayerRespawn(PlayerEvent.PlayerRespawnEvent event) {
+        public static void onPlayerRespawn(PlayerEvent.PlayerRespawnEvent event) {
             if (!(event.getEntity() instanceof ServerPlayer player)) return;
             SoulboundHandler.restorePlayer(player);
             player.getPersistentData().putBoolean("epitaphs:player_is_dead", false);
         }
         
-        @SubscribeEvent
         public static void onExplosionDetonate(ExplosionEvent.Detonate event) {
             event.getAffectedBlocks().removeIf(pos -> {
                 final BlockState state = event.getLevel().getBlockState(pos);
@@ -293,7 +284,6 @@ public class GraveEvents {
             });
         }
         
-        @SubscribeEvent(receiveCanceled = true)
         public static void onRightClickBlock(final PlayerInteractEvent.RightClickBlock event) {
             if (!(event.getLevel() instanceof ServerLevel level)) {
                 if (event.getLevel().getBlockEntity(event.getPos()) instanceof GraveBlockEntity) {
@@ -361,8 +351,7 @@ public class GraveEvents {
         
         private static Instant LAST_BACKUP = Instant.MIN;
         
-        @SubscribeEvent
-        private static void scheduleBackup(ServerTickEvent.Post event) {
+        public static void scheduleBackup(ServerTickEvent.Post event) {
             final MinecraftServer server = event.getServer();
             final Instant now = Instant.now();
             final int minutes = EPConfig.Server.getBackupInterval();
