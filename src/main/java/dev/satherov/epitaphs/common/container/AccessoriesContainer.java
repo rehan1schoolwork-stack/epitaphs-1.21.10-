@@ -60,7 +60,7 @@ public record AccessoriesContainer(Map<String, StackHandler> entries) implements
                 
                 entries.put(key, new StackHandler(items, cosmetics));
             });
-        }, () -> Epitaphs.log.warn("No accessories capability found on player {} - {}", profile.getName(), profile.getId()));
+        }, () -> Epitaphs.log.warn("No accessories capability found on player {} - {}", profile.name(), profile.id()));
         return new AccessoriesContainer(entries);
     }
     
@@ -109,7 +109,7 @@ public record AccessoriesContainer(Map<String, StackHandler> entries) implements
                     }
                 }
             });
-        }, () -> Epitaphs.log.warn("No accessories capability found on player {} - {}", profile.getName(), profile.getId()));
+        }, () -> Epitaphs.log.warn("No accessories capability found on player {} - {}", profile.name(), profile.id()));
     }
     
     public static AccessoriesContainer createSoulbound(ServerPlayer player) {
@@ -134,7 +134,7 @@ public record AccessoriesContainer(Map<String, StackHandler> entries) implements
                 
                 entries.put(key, new StackHandler(items, cosmetics));
             });
-        }, () -> Epitaphs.log.warn("No accessories capability found on player {} - {}", profile.getName(), profile.getId()));
+        }, () -> Epitaphs.log.warn("No accessories capability found on player {} - {}", profile.name(), profile.id()));
         return new AccessoriesContainer(entries);
     }
     
