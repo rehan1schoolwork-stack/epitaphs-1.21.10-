@@ -210,7 +210,7 @@ public record CuriosContainer(Map<String, StackHandler> entries) implements Save
                 CompoundTag tag = stacks.getCompoundOrEmpty(i);
                 int slot = tag.getIntOr("Slot", 0);
                 if (slot < 0 || slot >= size) continue;
-                NbtCompat.readItemStack(provider, tag).ifPresent(stack -> items.set(slot, stack));
+                items.set(slot, NbtCompat.readItemStack(provider, tag));
             }
             return items;
         }
