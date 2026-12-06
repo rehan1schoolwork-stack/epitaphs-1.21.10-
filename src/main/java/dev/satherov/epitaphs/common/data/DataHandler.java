@@ -6,6 +6,7 @@ import dev.satherov.epitaphs.Epitaphs;
 import dev.satherov.epitaphs.common.container.PlayerContainer;
 import dev.satherov.epitaphs.compat.CosmeticArmorHandler;
 import dev.satherov.epitaphs.util.StringUtils;
+import dev.satherov.epitaphs.util.NbtCompat;
 
 import net.minecraft.Util;
 import net.minecraft.nbt.CompoundTag;
@@ -208,6 +209,8 @@ public class DataHandler {
         TagValueOutput output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, player.registryAccess());
         player.saveWithoutId(output);
         CompoundTag data = output.buildResult();
+        // saveWithoutId deliberately omits the player's UUID; backup readers require it.
+        NbtCompat.putUUID(data, "UUID", uuid);
         if (CosmeticArmorHandler.isLoaded()) CosmeticArmorHandler.save(player, data);
         
         try {
