@@ -25,6 +25,6 @@ public class AccessoriesHandler {
             for (int i = 0; i < size; i++) stacks.setItem(i, ItemStack.EMPTY);
             Container cosmetic = container.getCosmeticAccessories();
             for (int i = 0; i < size; i++) cosmetic.setItem(i, ItemStack.EMPTY);
-        }), () -> Epitaphs.log.warn("No accessories capability found on player {} - {}", player.getGameProfile().getName(), player.getStringUUID()));
+        }), () -> Epitaphs.log.warn("No accessories capability found on player {} - {}", player.getGameProfile().name(), player.getStringUUID()));
     }
 }
