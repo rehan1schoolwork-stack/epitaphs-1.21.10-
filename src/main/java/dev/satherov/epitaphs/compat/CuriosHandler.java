@@ -22,6 +22,6 @@ public class CuriosHandler {
             for (int i = 0; i < stacks.getSlots(); i++) stacks.setStackInSlot(i, ItemStack.EMPTY);
             IDynamicStackHandler cosmetic = handler.getCosmeticStacks();
             for (int i = 0; i < cosmetic.getSlots(); i++) cosmetic.setStackInSlot(i, ItemStack.EMPTY);
-        }), () -> Epitaphs.log.warn("No curios capability found on player {} - {}", player.getGameProfile().getName(), player.getStringUUID()));
+        }), () -> Epitaphs.log.warn("No curios capability found on player {} - {}", player.getGameProfile().name(), player.getStringUUID()));
     }
 }
