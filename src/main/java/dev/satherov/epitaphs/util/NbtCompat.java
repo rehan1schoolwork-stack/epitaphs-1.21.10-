@@ -25,6 +25,16 @@ public final class NbtCompat {
         return target;
     }
 
+    /** Writes a UUID using vanilla's four-int NBT representation. */
+    public static void putUUID(CompoundTag tag, String key, UUID uuid) {
+        long most = uuid.getMostSignificantBits();
+        long least = uuid.getLeastSignificantBits();
+        tag.putIntArray(key, new int[] {
+                (int) (most >>> 32), (int) most,
+                (int) (least >>> 32), (int) least
+        });
+    }
+
     /** Reads the vanilla four-int UUID representation from a compound. */
     public static UUID getUUID(CompoundTag tag, String key) {
         int[] values = tag.getIntArray(key).orElseThrow(() -> new IllegalStateException("Missing UUID NBT field: " + key));
