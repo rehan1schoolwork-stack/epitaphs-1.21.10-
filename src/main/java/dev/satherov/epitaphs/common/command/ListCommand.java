@@ -97,7 +97,7 @@ public class ListCommand {
                         .append(Component.literal(DataHandler.ISO8601_FORMATTER.format(time)).withStyle(ChatFormatting.GREEN))
                         .append(Component.literal(" "))
                         .append(ComponentUtils.wrapInSquareBrackets(Component.translatable("chat.coordinates", pos.getX(), pos.getY(), pos.getZ())).withStyle(style ->
-                                style.withClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND, "/execute in %s run tp @s %s %s %s".formatted(dimension, pos.getX(), pos.getY(), pos.getZ())))
+                                style.withClickEvent(new ClickEvent.SuggestCommand("/execute in %s run tp @s %s %s %s".formatted(dimension, pos.getX(), pos.getY(), pos.getZ())))
                         ).withStyle(ChatFormatting.AQUA)),
                 ComponentUtils.wrapInSquareBrackets(Component.literal(dimension)).withStyle(ChatFormatting.GOLD)
         ), false);
@@ -153,8 +153,8 @@ public class ListCommand {
                         .append(Component.literal(DataHandler.ISO8601_FORMATTER.format(time)).withStyle(ChatFormatting.GREEN))
                         .append(Component.literal(" "))
                         .append(ComponentUtils.wrapInSquareBrackets(Component.translatable("chat.coordinates", pos.getX(), pos.getY(), pos.getZ())).withStyle(style -> {
-                            style = style.withClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND, "/execute in %s run tp @s %s %s %s".formatted(dimension, pos.getX(), pos.getY(), pos.getZ())));
-                            style = style.withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, EPLanguage.MESSAGE_AUTOFILL_COMMAND.text(ChatFormatting.DARK_GRAY)));
+                            style = style.withClickEvent(new ClickEvent.SuggestCommand("/execute in %s run tp @s %s %s %s".formatted(dimension, pos.getX(), pos.getY(), pos.getZ())));
+                            style = style.withHoverEvent(new HoverEvent.ShowText(EPLanguage.MESSAGE_AUTOFILL_COMMAND.text(ChatFormatting.DARK_GRAY)));
                             style = style.withColor(ChatFormatting.AQUA);
                             return style;
                         })));
