@@ -138,7 +138,7 @@ public record InventoryContainer(NonNullList<ItemStack> items, NonNullList<ItemS
         for (int i = 0; i < inventory.size(); i++) {
             CompoundTag entry = inventory.getCompoundOrEmpty(i);
             int slot = entry.getByteOr("Slot", (byte) 0) & 255;
-            ItemStack stack = NbtCompat.readItemStack(provider, entry).orElse(ItemStack.EMPTY);
+            ItemStack stack = NbtCompat.readItemStack(provider, entry);
             if (stack.isEmpty()) continue;
             
             if (slot >= 0 && slot < InventoryContainer.ITEM_SIZE) {
