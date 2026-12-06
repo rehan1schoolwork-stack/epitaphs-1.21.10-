@@ -32,7 +32,7 @@ public class Epitaphs {
             if (FMLEnvironment.production) return;
             MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
             if (server == null) return;
-            server.getPlayerList().op(new NameAndId(event.getEntity().getGameProfile()));
+            server.getPlayerList().op(new NameAndId(event.getEntity().getGameProfile().id(), event.getEntity().getGameProfile().name()));
         });
     }
     
