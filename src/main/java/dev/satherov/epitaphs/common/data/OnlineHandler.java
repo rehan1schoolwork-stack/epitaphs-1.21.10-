@@ -34,7 +34,7 @@ public final class OnlineHandler {
     /// @see OfflineHandler#restore(MinecraftServer, UUID, Instant, BackupType)
     ///
     public static int restore(ServerPlayer player, Instant now, BackupType type) {
-        Path playerDirectory = DataHandler.getFileStorage(player.getServer()).resolve(player.getStringUUID());
+        Path playerDirectory = DataHandler.getFileStorage(player.level().getServer()).resolve(player.getStringUUID());
         
         try {
             Path file = type.resolve(playerDirectory, now);
