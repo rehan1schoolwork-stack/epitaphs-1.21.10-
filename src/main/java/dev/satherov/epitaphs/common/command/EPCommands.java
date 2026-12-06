@@ -17,7 +17,7 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 
-import com.mojang.authlib.GameProfile;
+import net.minecraft.server.players.NameAndId;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 
@@ -40,15 +40,15 @@ public class EPCommands {
         );
     }
     
-    public static GameProfile getProfile(MinecraftServer server, UUID uuid) {
+    public static NameAndId getProfile(MinecraftServer server, UUID uuid) {
         ServerPlayer player = server.getPlayerList().getPlayer(uuid);
-        if (player != null) return player.getGameProfile();
+        if (player != null) return new NameAndId(player.getGameProfile().id(), player.getGameProfile().name());
         String name = UsernameCache.getLastKnownUsername(uuid);
         if (name == null) name = "Unknown";
-        return new GameProfile(uuid, name);
+        return new NameAndId(uuid, name);
     }
     
-    public static MutableComponent formatPlayer(GameProfile profile) {
+    public static MutableComponent formatPlayer(NameAndId profile) {
         return ComponentUtils.wrapInSquareBrackets(Component.literal(profile.name())).withStyle(style -> {
             style = style.withColor(ChatFormatting.GOLD);
             style = style.withHoverEvent(new HoverEvent.ShowText(Component.literal(profile.id().toString()).withStyle(ChatFormatting.DARK_GRAY)));
