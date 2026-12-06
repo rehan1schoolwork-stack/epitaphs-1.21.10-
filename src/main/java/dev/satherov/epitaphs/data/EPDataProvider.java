@@ -19,7 +19,6 @@ import java.util.concurrent.CompletableFuture;
 
 @NothingNull
 public class EPDataProvider implements DataProvider {
-    private final boolean server;
     private final DataGenerator generator;
     private final PackOutput output;
     private final CompletableFuture<HolderLookup.Provider> lookup;
@@ -30,7 +29,6 @@ public class EPDataProvider implements DataProvider {
         this.generator = event.getGenerator();
         this.output = this.generator.getPackOutput();
         this.lookup = event.getLookupProvider();
-        this.server = event.includeServer();
     }
 
     public static EPDataProvider create(GatherDataEvent event) { return new EPDataProvider(event); }
@@ -41,7 +39,7 @@ public class EPDataProvider implements DataProvider {
 
     public void generate() {
         this.generator.addProvider(true, this);
-        this.generator.addProvider(this.server, (Factory<DatapackBuiltinEntriesProvider>) output ->
+        this.generator.addProvider(true, (Factory<DatapackBuiltinEntriesProvider>) output ->
                 new DatapackBuiltinEntriesProvider(output, this.lookup, this.builder, Set.of(Epitaphs.MOD_ID)));
     }
 
