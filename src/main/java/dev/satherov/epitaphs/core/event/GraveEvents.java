@@ -40,7 +40,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.OutlineBufferSource;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.BlockPos;
@@ -85,8 +84,7 @@ public class GraveEvents {
     public static class Client {
         
         @SubscribeEvent
-        public static void onRenderLevelStage(final RenderLevelStageEvent event) {
-            if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES) return;
+        public static void onRenderLevelStage(final RenderLevelStageEvent.AfterEntities event) {
             
             final Minecraft mc = Minecraft.getInstance();
             final LocalPlayer player = mc.player;
@@ -119,15 +117,13 @@ public class GraveEvents {
             final BlockState state = level.getBlockState(pos);
             if (!state.is(EPRegistry.GRAVE.get())) return;
             
-            final OutlineBufferSource outline = mc.renderBuffers().outlineBufferSource();
-            outline.setColor(255, 255, 255, 255);
-            mc.levelRenderer.requestOutlineEffect();
+            final var outline = mc.renderBuffers().bufferSource();
             
             event.getPoseStack().pushPose();
             event.getPoseStack().translate(
-                    pos.getX() - event.getCamera().getPosition().x,
-                    pos.getY() - event.getCamera().getPosition().y,
-                    pos.getZ() - event.getCamera().getPosition().z
+                    pos.getX() - mc.gameRenderer.getMainCamera().getPosition().x,
+                    pos.getY() - mc.gameRenderer.getMainCamera().getPosition().y,
+                    pos.getZ() - mc.gameRenderer.getMainCamera().getPosition().z
             );
             
             mc.getBlockRenderer().renderSingleBlock(
