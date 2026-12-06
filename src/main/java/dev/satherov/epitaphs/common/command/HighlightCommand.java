@@ -210,8 +210,8 @@ public class HighlightCommand {
         player.setData(EPRegistry.TRACKED_LOCATION_DATA, tracked);
         source.sendSuccess(() -> EPLanguage.COMMAND_HIGHLIGHT_SUCCESS.text(
                 ComponentUtils.wrapInSquareBrackets(Component.translatable("chat.coordinates", pos.getX(), pos.getY(), pos.getZ())).withStyle(style -> {
-                    style = style.withClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND, StringUtils.format("/execute in %s run tp @s %s %s %s", dimension, pos.getX(), pos.getY(), pos.getZ())));
-                    style = style.withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, EPLanguage.MESSAGE_AUTOFILL_COMMAND.text(ChatFormatting.DARK_GRAY)));
+                    style = style.withClickEvent(new ClickEvent.SuggestCommand(StringUtils.format("/execute in %s run tp @s %s %s %s", dimension, pos.getX(), pos.getY(), pos.getZ())));
+                    style = style.withHoverEvent(new HoverEvent.ShowText(EPLanguage.MESSAGE_AUTOFILL_COMMAND.text(ChatFormatting.DARK_GRAY)));
                     style = style.withColor(ChatFormatting.GREEN);
                     return style;
                 }),
