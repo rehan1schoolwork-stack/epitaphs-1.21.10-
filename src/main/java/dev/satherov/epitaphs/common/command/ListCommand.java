@@ -113,7 +113,7 @@ public class ListCommand {
     private static int executeUUID(CommandContext<CommandSourceStack> ctx, UUID uuid) {
         final CommandSourceStack source = ctx.getSource();
         final MinecraftServer server = source.getServer();
-        final NameAndId profile = EPCommands.getProfile(server, uuid);
+        final GameProfile profile = EPCommands.getProfile(server, uuid);
         final Path playerData = DataHandler.getPlayerDataStorage(server).resolve(uuid + ".dat");
         
         try {
