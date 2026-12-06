@@ -258,16 +258,16 @@ public class GraveEvents {
             player.displayClientMessage(EPLanguage.MESSAGE_GRAVE_CREATED.text(
                     ComponentUtils.wrapInSquareBrackets(Component.translatable("chat.coordinates", pos.getX(), pos.getY(), pos.getZ())).withStyle(style -> {
                         style = style.withColor(ChatFormatting.GOLD);
-                        style = style.withClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND, StringUtils.format("/execute in %s run tp @s %s %s %s", level.dimension().location(), pos.getX(), pos.getY(), pos.getZ())));
-                        style = style.withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, EPLanguage.MESSAGE_AUTOFILL_COMMAND.text(ChatFormatting.DARK_GRAY)));
+                        style = style.withClickEvent(new ClickEvent.SuggestCommand(StringUtils.format("/execute in %s run tp @s %s %s %s", level.dimension().location(), pos.getX(), pos.getY(), pos.getZ())));
+                        style = style.withHoverEvent(new HoverEvent.ShowText(EPLanguage.MESSAGE_AUTOFILL_COMMAND.text(ChatFormatting.DARK_GRAY)));
                         return style;
                     })
             ).withStyle(ChatFormatting.GREEN), false);
             player.displayClientMessage(EPLanguage.MESSAGE_HIGHLIGHT_INFO.text(
                     ComponentUtils.wrapInSquareBrackets(Component.literal("/epitaphs highlight latest")).withStyle(style -> {
                         style = style.withColor(ChatFormatting.GOLD);
-                        style = style.withClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND, "/epitaphs highlight latest"));
-                        style = style.withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, EPLanguage.MESSAGE_AUTOFILL_COMMAND.text(ChatFormatting.DARK_GRAY)));
+                        style = style.withClickEvent(new ClickEvent.SuggestCommand("/epitaphs highlight latest"));
+                        style = style.withHoverEvent(new HoverEvent.ShowText(EPLanguage.MESSAGE_AUTOFILL_COMMAND.text(ChatFormatting.DARK_GRAY)));
                         return style;
                     })
             ).withStyle(ChatFormatting.GRAY), false);
