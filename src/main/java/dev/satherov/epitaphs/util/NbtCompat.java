@@ -3,8 +3,8 @@ package dev.satherov.epitaphs.util;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.TagValueInput;
-import net.minecraft.nbt.TagValueOutput;
+import net.minecraft.world.level.storage.TagValueInput;
+import net.minecraft.world.level.storage.TagValueOutput;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.item.ItemStack;
 
