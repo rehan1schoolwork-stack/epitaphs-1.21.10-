@@ -45,15 +45,15 @@ public class UUIDCommand {
                 // Name plus copy to clipboard
                 ComponentUtils.wrapInSquareBrackets(Component.literal(name)).withStyle(style -> {
                     style = style.withColor(ChatFormatting.GOLD);
-                    style = style.withClickEvent(new ClickEvent(ClickEvent.Action.COPY_TO_CLIPBOARD, name));
-                    style = style.withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, EPLanguage.MESSAGE_COPY_TO_CLIPBOARD.text(ChatFormatting.DARK_GRAY)));
+                    style = style.withClickEvent(new ClickEvent.CopyToClipboard(name));
+                    style = style.withHoverEvent(new HoverEvent.ShowText(EPLanguage.MESSAGE_COPY_TO_CLIPBOARD.text(ChatFormatting.DARK_GRAY)));
                     return style;
                 }),
                 // UUID plus copy to clipboard
                 ComponentUtils.wrapInSquareBrackets(Component.literal(uuid)).withStyle(style -> {
                     style = style.withColor(ChatFormatting.GOLD);
-                    style = style.withClickEvent(new ClickEvent(ClickEvent.Action.COPY_TO_CLIPBOARD, uuid));
-                    style = style.withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, EPLanguage.MESSAGE_COPY_TO_CLIPBOARD.text(ChatFormatting.DARK_GRAY)));
+                    style = style.withClickEvent(new ClickEvent.CopyToClipboard(uuid));
+                    style = style.withHoverEvent(new HoverEvent.ShowText(EPLanguage.MESSAGE_COPY_TO_CLIPBOARD.text(ChatFormatting.DARK_GRAY)));
                     return style;
                 })
         ), false);
