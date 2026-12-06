@@ -26,7 +26,7 @@ public record GraveData(UUID owner, Instant timestamp, String name) {
     }
     
     public GraveData(ServerPlayer player, Instant timestamp) {
-        this(player.getUUID(), timestamp, player.getGameProfile().getName());
+        this(player.getUUID(), timestamp, player.getGameProfile().name());
     }
     
     public static final Codec<GraveData> CODEC = RecordCodecBuilder.create(instance -> instance.group(
