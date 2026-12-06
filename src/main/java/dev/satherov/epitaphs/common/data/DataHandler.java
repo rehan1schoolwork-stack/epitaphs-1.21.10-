@@ -11,6 +11,9 @@ import net.minecraft.Util;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.nbt.NbtIo;
+import net.minecraft.nbt.TagValueInput;
+import net.minecraft.world.level.storage.TagValueOutput;
+import net.minecraft.util.ProblemReporter;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -197,12 +200,14 @@ public class DataHandler {
     /// @return {@code 1} if the save was successful, {@code 0} otherwise.
     ///
     public static int save(ServerPlayer player, Instant now, BackupType type) {
-        ServerLevel level = player.serverLevel();
+        ServerLevel level = (ServerLevel) player.level();
         MinecraftServer server = level.getServer();
         UUID uuid = player.getUUID();
         Path storage = DataHandler.getFileStorage(server).resolve(uuid.toString());
         
-        CompoundTag data = player.saveWithoutId(new CompoundTag());
+        TagValueOutput output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, player.registryAccess());
+        player.saveWithoutId(output);
+        CompoundTag data = output.buildResult();
         if (CosmeticArmorHandler.isLoaded()) CosmeticArmorHandler.save(player, data);
         
         try {
@@ -231,7 +236,7 @@ public class DataHandler {
     ///
     @SuppressWarnings("DuplicatedCode")
     public static int load(ServerPlayer player, UUID uuid, Instant now, BackupType type) {
-        Path playerDirectory = DataHandler.getFileStorage(player.getServer()).resolve(uuid.toString());
+        Path playerDirectory = DataHandler.getFileStorage(player.level().getServer()).resolve(uuid.toString());
         
         try {
             Path file = type.resolve(playerDirectory, now);
@@ -280,7 +285,7 @@ public class DataHandler {
             
             @Nullable ServerPlayer player = server.getPlayerList().getPlayer(uuid);
             if (player != null) {
-                player.load(data);
+                player.load(TagValueInput.create(ProblemReporter.DISCARDING, player.registryAccess(), data));
                 Epitaphs.log.debug("Reloaded live player data for {} from {}", player.getGameProfile().name(), file.getFileName());
             }
             return 1;
