@@ -14,7 +14,7 @@ import net.minecraft.network.chat.ComponentUtils;
 import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.server.level.ServerPlayer;
 
-import net.minecraft.server.players.NameAndId;
+import com.mojang.authlib.GameProfile;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -37,7 +37,7 @@ public class UUIDCommand {
     private static int execute(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
         final CommandSourceStack source = ctx.getSource();
         final ServerPlayer player = EntityArgument.getPlayer(ctx, "player");
-        final NameAndId profile = player.getGameProfile();
+        final GameProfile profile = player.getGameProfile();
         final String uuid = profile.id().toString();
         final String name = profile.name();
         
