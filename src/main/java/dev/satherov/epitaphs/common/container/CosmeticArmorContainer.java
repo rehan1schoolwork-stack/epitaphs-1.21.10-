@@ -108,7 +108,7 @@ public record CosmeticArmorContainer(NonNullList<ItemStack> items) implements Sa
             // an entry without an item is a slot that carries nothing but its skin armor flag
             if (entry.get("id") == null) continue;
             
-            ItemStack.parse(provider, entry).ifPresent(stack -> items.set(slot, stack));
+            NbtCompat.readItemStack(provider, entry).ifPresent(stack -> items.set(slot, stack));
         }
         
         return new CosmeticArmorContainer(items);
@@ -136,7 +136,7 @@ public record CosmeticArmorContainer(NonNullList<ItemStack> items) implements Sa
             final CompoundTag entry = new CompoundTag();
             entry.putInt("Slot", slot);
             if (skins[slot]) entry.putBoolean("isSkinArmor", true);
-            list.add(stack.isEmpty() ? entry : stack.save(provider, entry));
+            list.add(stack.isEmpty() ? entry : NbtCompat.saveItemStack(provider, stack, entry));
         }
         
         stacks.put("Items", list);
