@@ -68,7 +68,7 @@ public record ToolBeltContainer(NonNullList<ItemStack> items) implements SaveCon
             final CompoundTag entry = list.getCompoundOrEmpty(i);
             final int slot = entry.getIntOr("Slot", 0);
             if (slot < 0 || slot >= size) continue;
-            NbtCompat.readItemStack(provider, entry).ifPresent(stack -> items.set(slot, stack));
+            items.set(slot, NbtCompat.readItemStack(provider, entry));
         }
         
         return new ToolBeltContainer(items);
