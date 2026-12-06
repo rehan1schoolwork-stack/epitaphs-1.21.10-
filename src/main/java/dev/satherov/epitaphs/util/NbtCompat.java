@@ -1,12 +1,29 @@
 package dev.satherov.epitaphs.util;
 
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.TagValueInput;
+import net.minecraft.world.level.storage.TagValueOutput;
+import net.minecraft.util.ProblemReporter;
+import net.minecraft.world.item.ItemStack;
 
 import java.util.UUID;
 
 /** Compatibility helpers for Minecraft 1.21.5+ NBT APIs. */
 public final class NbtCompat {
     private NbtCompat() {}
+
+    public static ItemStack readItemStack(HolderLookup.Provider provider, CompoundTag tag) {
+        return TagValueInput.create(ProblemReporter.DISCARDING, provider, tag).read(ItemStack.MAP_CODEC).orElse(ItemStack.EMPTY);
+    }
+
+    public static CompoundTag saveItemStack(HolderLookup.Provider provider, ItemStack stack, CompoundTag target) {
+        TagValueOutput output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, provider);
+        output.store(ItemStack.MAP_CODEC, stack);
+        target.merge(output.buildResult());
+        return target;
+    }
 
     /** Reads the vanilla four-int UUID representation from a compound. */
     public static UUID getUUID(CompoundTag tag, String key) {
