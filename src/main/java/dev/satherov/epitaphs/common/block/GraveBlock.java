@@ -59,12 +59,12 @@ public class GraveBlock extends Block implements EntityBlock, SimpleWaterloggedB
     }
     
     @Override
-    public boolean canHarvestBlock(BlockState state, BlockGetter blockGetter, BlockPos pos, Player player) {
+    protected boolean canHarvestBlock(BlockState state, BlockGetter blockGetter, BlockPos pos, Player player) {
         return player.isCreative();
     }
     
     @Override
-    public float getDestroyProgress(BlockState state, Player player, BlockGetter blockGetter, BlockPos pos) {
+    protected float getDestroyProgress(BlockState state, Player player, BlockGetter blockGetter, BlockPos pos) {
         return player.isCreative() ? super.getDestroyProgress(state, player, blockGetter, pos) : 0.0F;
     }
     
@@ -103,7 +103,7 @@ public class GraveBlock extends Block implements EntityBlock, SimpleWaterloggedB
     public static BlockPos findSafeSpot(ServerLevel level, BlockPos death) {
         BlockPos origin = new BlockPos(
                 death.getX(),
-                Mth.clamp(death.getY(), level.getMinBuildHeight() + 1, level.getMaxBuildHeight() - 1),
+                Mth.clamp(death.getY(), level.getMinY() + 1, level.getMaxY() - 1),
                 death.getZ()
         ).immutable();
         
