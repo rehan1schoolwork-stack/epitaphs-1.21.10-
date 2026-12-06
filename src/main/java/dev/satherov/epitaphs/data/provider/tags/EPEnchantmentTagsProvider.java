@@ -14,7 +14,7 @@ public class EPEnchantmentTagsProvider extends EnchantmentTagsProvider {
     }
     @Override protected void addTags(HolderLookup.Provider provider) {
         this.tag(EnchantmentTags.NON_TREASURE)
-                .addOptional(EPEnchantments.SOULBOUND.location())
-                .addOptional(EPEnchantments.EXPERIENCE_SOULBOUND.location());
+                .addOptional(EPEnchantments.SOULBOUND)
+                .addOptional(EPEnchantments.EXPERIENCE_SOULBOUND);
     }
 }
