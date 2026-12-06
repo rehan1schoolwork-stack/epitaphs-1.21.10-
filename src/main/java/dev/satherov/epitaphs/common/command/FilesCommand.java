@@ -17,7 +17,7 @@ import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 
-import com.mojang.authlib.GameProfile;
+import net.minecraft.server.players.NameAndId;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 
@@ -61,7 +61,7 @@ public class FilesCommand {
     private static int execute(CommandContext<CommandSourceStack> ctx, UUID uuid, Function<String, String> commandFactory) {
         final CommandSourceStack source = ctx.getSource();
         final MinecraftServer server = source.getServer();
-        final GameProfile profile = EPCommands.getProfile(server, uuid);
+        final NameAndId profile = EPCommands.getProfile(server, uuid);
         final List<String> files = DataHandler.listFiles(server, uuid);
         
         if (files.isEmpty()) {
