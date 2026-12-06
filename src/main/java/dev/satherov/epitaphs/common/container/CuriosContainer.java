@@ -1,6 +1,7 @@
 package dev.satherov.epitaphs.common.container;
 
 import dev.satherov.epitaphs.Epitaphs;
+import dev.satherov.epitaphs.util.NbtCompat;
 import dev.satherov.epitaphs.common.data.SoulboundHandler;
 
 import net.minecraft.core.HolderLookup;
@@ -209,7 +210,7 @@ public record CuriosContainer(Map<String, StackHandler> entries) implements Save
                 CompoundTag tag = stacks.getCompoundOrEmpty(i);
                 int slot = tag.getIntOr("Slot", 0);
                 if (slot < 0 || slot >= size) continue;
-                ItemStack.parse(provider, tag).ifPresent(stack -> items.set(slot, stack));
+                NbtCompat.readItemStack(provider, tag).ifPresent(stack -> items.set(slot, stack));
             }
             return items;
         }
@@ -221,7 +222,7 @@ public record CuriosContainer(Map<String, StackHandler> entries) implements Save
                 if (stack.isEmpty()) continue;
                 CompoundTag tag = new CompoundTag();
                 tag.putInt("Slot", i);
-                list.add(stack.save(provider, tag));
+                list.add(NbtCompat.saveItemStack(provider, stack, tag));
             }
             CompoundTag data = new CompoundTag();
             data.put("Items", list);
