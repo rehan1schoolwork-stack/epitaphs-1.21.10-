@@ -1,6 +1,7 @@
 package dev.satherov.epitaphs.common.container;
 
 import dev.satherov.epitaphs.common.data.SoulboundHandler;
+import dev.satherov.epitaphs.util.NbtCompat;
 import dev.satherov.epitaphs.compat.CosmeticArmorHandler;
 
 import net.minecraft.core.HolderLookup;
