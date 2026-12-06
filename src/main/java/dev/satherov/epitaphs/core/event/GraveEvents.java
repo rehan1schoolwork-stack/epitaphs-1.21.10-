@@ -214,7 +214,7 @@ public class GraveEvents {
             }
             
             player.getPersistentData().putBoolean("epitaphs:player_is_dead", true);
-            ServerLevel level = player.serverLevel();
+            ServerLevel level = (ServerLevel) player.level();
             if (level.getGameRules().getRule(GameRules.RULE_KEEPINVENTORY).get()) {
                 Epitaphs.log.debug("KeepInventory is enabled, skipping grave creation for {}", profile.name());
                 return;
