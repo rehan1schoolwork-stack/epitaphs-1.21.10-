@@ -1,6 +1,7 @@
 package dev.satherov.epitaphs.common.container;
 
 import dev.satherov.epitaphs.Epitaphs;
+import dev.satherov.epitaphs.util.NbtCompat;
 import dev.satherov.epitaphs.common.data.SoulboundHandler;
 
 import net.minecraft.core.HolderLookup;
@@ -137,7 +138,7 @@ public record InventoryContainer(NonNullList<ItemStack> items, NonNullList<ItemS
         for (int i = 0; i < inventory.size(); i++) {
             CompoundTag entry = inventory.getCompoundOrEmpty(i);
             int slot = entry.getByteOr("Slot", (byte) 0) & 255;
-            ItemStack stack = ItemStack.parse(provider, entry).orElse(ItemStack.EMPTY);
+            ItemStack stack = NbtCompat.readItemStack(provider, entry).orElse(ItemStack.EMPTY);
             if (stack.isEmpty()) continue;
             
             if (slot >= 0 && slot < InventoryContainer.ITEM_SIZE) {
@@ -160,21 +161,21 @@ public record InventoryContainer(NonNullList<ItemStack> items, NonNullList<ItemS
             ItemStack stack = this.items.get(slot);
             CompoundTag entry = new CompoundTag();
             entry.putByte("Slot", (byte) slot);
-            inventory.add(stack.save(provider, entry));
+            inventory.add(NbtCompat.saveItemStack(provider, stack, entry));
         }
         
         for (int slot = 0; slot < this.armor.size(); slot++) {
             ItemStack stack = this.armor.get(slot);
             CompoundTag entry = new CompoundTag();
             entry.putByte("Slot", (byte) (slot + 100));
-            inventory.add(stack.save(provider, entry));
+            inventory.add(NbtCompat.saveItemStack(provider, stack, entry));
         }
         
         for (int slot = 0; slot < this.offhand.size(); slot++) {
             ItemStack stack = this.offhand.get(slot);
             CompoundTag entry = new CompoundTag();
             entry.putByte("Slot", (byte) (slot + 150));
-            inventory.add(stack.save(provider, entry));
+            inventory.add(NbtCompat.saveItemStack(provider, stack, entry));
         }
         
         data.put("Inventory", inventory);
