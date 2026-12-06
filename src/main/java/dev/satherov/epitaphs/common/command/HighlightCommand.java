@@ -163,7 +163,7 @@ public class HighlightCommand {
         }
         
         final MinecraftServer server = source.getServer();
-        final GameProfile profile = EPCommands.getProfile(server, uuid);
+        final NameAndId profile = EPCommands.getProfile(server, uuid);
         final Path playerData = DataHandler.getPlayerDataStorage(server).resolve(uuid + ".dat");
         
         try {
