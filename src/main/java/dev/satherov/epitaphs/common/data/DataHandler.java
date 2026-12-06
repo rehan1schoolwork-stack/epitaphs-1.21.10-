@@ -209,7 +209,7 @@ public class DataHandler {
             Files.createDirectories(storage);
             Path file = type.create(storage, now);
             NbtIo.writeCompressed(data, file);
-            Epitaphs.log.debug("Saved player data for {} to {}", player.getGameProfile().getName(), file.getFileName());
+            Epitaphs.log.debug("Saved player data for {} to {}", player.getGameProfile().name(), file.getFileName());
         } catch (IOException e) {
             Epitaphs.log.error("Failed to save player data for {} at {}", uuid, storage.getFileName(), e);
             return 0;
@@ -241,12 +241,12 @@ public class DataHandler {
             PlayerContainer playerContainer = PlayerContainer.create(player);
             List<ItemStack> overflow = playerContainer.merge(backupContainer);
             List<ItemStack> dropped = playerContainer.inventory().insert(overflow);
-            Epitaphs.log.debug("Merged data from {} into {}", file.getFileName(), player.getGameProfile().getName());
+            Epitaphs.log.debug("Merged data from {} into {}", file.getFileName(), player.getGameProfile().name());
             
             if (!dropped.isEmpty()) for (ItemStack stack : dropped) player.drop(stack, false);
             
             playerContainer.write(player);
-            Epitaphs.log.debug("Loaded data from {} for {}", file.getFileName(), player.getGameProfile().getName());
+            Epitaphs.log.debug("Loaded data from {} for {}", file.getFileName(), player.getGameProfile().name());
             return 1;
             
         } catch (IOException e) {
@@ -281,7 +281,7 @@ public class DataHandler {
             @Nullable ServerPlayer player = server.getPlayerList().getPlayer(uuid);
             if (player != null) {
                 player.load(data);
-                Epitaphs.log.debug("Reloaded live player data for {} from {}", player.getGameProfile().getName(), file.getFileName());
+                Epitaphs.log.debug("Reloaded live player data for {} from {}", player.getGameProfile().name(), file.getFileName());
             }
             return 1;
             
