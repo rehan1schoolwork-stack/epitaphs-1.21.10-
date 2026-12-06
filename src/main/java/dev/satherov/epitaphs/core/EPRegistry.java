@@ -39,16 +39,13 @@ public final class EPRegistry {
     
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GraveBlockEntity>> GRAVE_BLOCK_ENTITY = EPRegistry.BLOCK_ENTITY_TYPES.register(
             "grave_tile",
-            () -> BlockEntityType.Builder.of(
-                    GraveBlockEntity::new,
-                    EPRegistry.GRAVE.get()
-            ).build(null)
+            () -> new BlockEntityType<>(GraveBlockEntity::new, false, EPRegistry.GRAVE.get())
     );
     
     public static final Supplier<AttachmentType<LocationData>> LOCATION_DATA = EPRegistry.ATTACHMENT_TYPES.register(
             "grave_locations",
             () -> AttachmentType.builder(LocationData::empty)
-                    .serialize(LocationData.CODEC)
+                    .serialize(LocationData.CODEC.fieldOf("grave_locations"))
                     .sync(LocationData.STREAM_CODEC)
                     .copyOnDeath()
                     .build()
@@ -57,7 +54,7 @@ public final class EPRegistry {
     public static final Supplier<AttachmentType<GraveData>> GRAVE_DATA = EPRegistry.ATTACHMENT_TYPES.register(
             "grave_data",
             () -> AttachmentType.builder(GraveData::empty)
-                    .serialize(GraveData.CODEC)
+                    .serialize(GraveData.CODEC.fieldOf("grave_data"))
                     .sync(GraveData.STREAM_CODEC)
                     .build()
     );
@@ -65,7 +62,7 @@ public final class EPRegistry {
     public static final Supplier<AttachmentType<TrackedLocation>> TRACKED_LOCATION_DATA = EPRegistry.ATTACHMENT_TYPES.register(
             "tracked_location_data",
             () -> AttachmentType.builder(() -> TrackedLocation.ZERO)
-                    .serialize(TrackedLocation.CODEC)
+                    .serialize(TrackedLocation.CODEC.fieldOf("tracked_location"))
                     .sync(TrackedLocation.STREAM_CODEC)
                     .copyOnDeath()
                     .build()
@@ -74,7 +71,7 @@ public final class EPRegistry {
     public static final Supplier<AttachmentType<SoulboundData>> SOULBOUND_DATA = EPRegistry.ATTACHMENT_TYPES.register(
             "soulbound_data",
             () -> AttachmentType.builder(SoulboundData::empty)
-                    .serialize(SoulboundData.CODEC)
+                    .serialize(SoulboundData.CODEC.fieldOf("soulbound_data"))
                     .copyOnDeath()
                     .build()
     );
