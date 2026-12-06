@@ -54,7 +54,7 @@ public class FilesCommand {
     
     private static int executePlayer(CommandContext<CommandSourceStack> ctx, ServerPlayer player) {
         final UUID uuid = player.getUUID();
-        final String name = player.getGameProfile().getName();
+        final String name = player.getGameProfile().name();
         return FilesCommand.execute(ctx, uuid, file -> StringUtils.format("/epitaphs recover player %s %s", name, file));
     }
     
