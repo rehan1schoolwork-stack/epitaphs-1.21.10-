@@ -74,11 +74,6 @@ public class GraveBlock extends Block implements EntityBlock, SimpleWaterloggedB
     }
     
     @Override
-    public void onBlockExploded(BlockState state, Level level, BlockPos pos, Explosion explosion) {
-        // DONT TOUCH ME >:c
-    }
-    
-    @Override
     public boolean canEntityDestroy(BlockState state, BlockGetter level, BlockPos pos, Entity entity) {
         return false;
     }
