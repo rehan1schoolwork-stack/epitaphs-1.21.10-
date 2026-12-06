@@ -67,7 +67,7 @@ public record ToolBeltContainer(NonNullList<ItemStack> items) implements SaveCon
             final CompoundTag entry = list.getCompoundOrEmpty(i);
             final int slot = entry.getIntOr("Slot", 0);
             if (slot < 0 || slot >= size) continue;
-            ItemStack.parse(provider, entry).ifPresent(stack -> items.set(slot, stack));
+            NbtCompat.readItemStack(provider, entry).ifPresent(stack -> items.set(slot, stack));
         }
         
         return new ToolBeltContainer(items);
@@ -83,7 +83,7 @@ public record ToolBeltContainer(NonNullList<ItemStack> items) implements SaveCon
         final ListTag list = new ListTag();
         final CompoundTag entry = new CompoundTag();
         entry.putInt("Slot", 0);
-        list.add(stack.save(provider, entry));
+        list.add(NbtCompat.saveItemStack(provider, stack, entry));
         belt.put("Items", list);
         belt.putInt("Size", Math.max(belt.getIntOr("Size", 0), 1));
         attachments.put("toolbelt:belt", belt);
