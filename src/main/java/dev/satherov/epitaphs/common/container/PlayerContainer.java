@@ -49,7 +49,7 @@ public record PlayerContainer(
         final AccessoriesContainer accessories = AccessoriesHandler.isLoaded() ? AccessoriesContainer.create(player) : AccessoriesContainer.empty();
         final CosmeticArmorContainer cosmeticArmor = CosmeticArmorHandler.isLoaded() ? CosmeticArmorContainer.create(player) : CosmeticArmorContainer.empty();
         final ToolBeltContainer toolbelt = ToolbeltHandler.isLoaded() ? ToolBeltContainer.create(player) : ToolBeltContainer.empty();
-        Epitaphs.log.debug("Created PlayerContainer for {} (live)", player.getGameProfile().getName());
+        Epitaphs.log.debug("Created PlayerContainer for {} (live)", player.getGameProfile().name());
         return new PlayerContainer(uuid, inventory, curios, accessories, cosmeticArmor, toolbelt);
     }
     
@@ -71,7 +71,7 @@ public record PlayerContainer(
         if (AccessoriesHandler.isLoaded()) this.accessories.write(player);
         if (CosmeticArmorHandler.isLoaded()) this.cosmeticArmor.write(player);
         if (ToolbeltHandler.isLoaded()) this.toolbelt.write(player);
-        Epitaphs.log.debug("Wrote PlayerContainer for {} (online)", player.getGameProfile().getName());
+        Epitaphs.log.debug("Wrote PlayerContainer for {} (online)", player.getGameProfile().name());
     }
     
     @Override
