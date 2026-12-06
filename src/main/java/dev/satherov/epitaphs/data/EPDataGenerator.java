@@ -3,7 +3,6 @@ package dev.satherov.epitaphs.data;
 import dev.satherov.epitaphs.Epitaphs;
 import dev.satherov.epitaphs.data.pack.EPEnchantments;
 import dev.satherov.epitaphs.data.provider.EPLanguageProvider;
-import dev.satherov.epitaphs.data.provider.EPModelProvider;
 import dev.satherov.epitaphs.data.provider.tags.EPBlockTagsProvider;
 import dev.satherov.epitaphs.data.provider.tags.EPEnchantmentTagsProvider;
 import dev.satherov.epitaphs.data.provider.tags.EPItemTagProvider;
@@ -18,7 +17,6 @@ public class EPDataGenerator {
     private static void onGatherData(GatherDataEvent event) {
         EPDataProvider provider = EPDataProvider.create(event);
         provider.add(EPLanguageProvider::new);
-        provider.add(EPModelProvider::new);
         provider.add(EPBlockTagsProvider::new);
         provider.add(EPItemTagProvider::new);
         provider.add(EPEnchantmentTagsProvider::new);
