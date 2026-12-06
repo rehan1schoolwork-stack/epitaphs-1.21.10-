@@ -38,8 +38,8 @@ public class UUIDCommand {
         final CommandSourceStack source = ctx.getSource();
         final ServerPlayer player = EntityArgument.getPlayer(ctx, "player");
         final GameProfile profile = player.getGameProfile();
-        final String uuid = profile.getId().toString();
-        final String name = profile.getName();
+        final String uuid = profile.id().toString();
+        final String name = profile.name();
         
         source.sendSuccess(() -> EPLanguage.COMMAND_UUID_RESULT.text(
                 // Name plus copy to clipboard
