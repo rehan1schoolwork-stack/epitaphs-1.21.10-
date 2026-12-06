@@ -12,7 +12,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.nbt.NbtIo;
 import net.minecraft.nbt.TagValueInput;
-import net.minecraft.world.level.storage.TagValueOutput;
+import net.minecraft.nbt.TagValueOutput;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
