@@ -70,7 +70,7 @@ public final class OnlineHandler {
     /// @see OfflineHandler#gather(MinecraftServer, UUID, Instant, BackupType)
     ///
     public static List<ItemStack> gather(ServerPlayer player, Instant now, BackupType type) {
-        Path storage = DataHandler.getFileStorage(player.getServer()).resolve(player.getStringUUID());
+        Path storage = DataHandler.getFileStorage(player.level().getServer()).resolve(player.getStringUUID());
         
         try {
             Path file = type.resolve(storage, now);
