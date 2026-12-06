@@ -73,8 +73,8 @@ public class FilesCommand {
         for (String file : files)
             source.sendSuccess(() -> Component.literal(" - ").append(file).withStyle(style -> {
                 style.withColor(ChatFormatting.GREEN);
-                style.withClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND, commandFactory.apply(file)));
-                style.withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, EPLanguage.MESSAGE_AUTOFILL_COMMAND.text(ChatFormatting.DARK_GRAY)));
+                style.withClickEvent(new ClickEvent.SuggestCommand(commandFactory.apply(file)));
+                style.withHoverEvent(new HoverEvent.ShowText(EPLanguage.MESSAGE_AUTOFILL_COMMAND.text(ChatFormatting.DARK_GRAY)));
                 return style;
             }), false);
         return 1;
